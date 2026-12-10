@@ -1,18 +1,22 @@
 import os
 from dotenv import load_dotenv
 import pandas as pd
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, URL
 
 load_dotenv()
-host = os.environ['DB_HOST']
-user = os.environ['DB_USER']
-password = os.environ['DB_PASS']
-port = os.environ['DB_PORT']
+
+database_url = URL.create(
+    drivername="postgresql+psycopg2",
+    username=os.environ["DB_USER"],
+    password=os.environ["DB_PASSWORD"],
+    host=os.environ["DB_HOST"],
+    port=int(os.environ["DB_PORT"]),
+    database=os.environ["DB_NAME"]
+)
 
 # Configure the connection to Postgres on your Linux
-# Structure: dialecto+driver://usuario:contraseña@host:puerto/nombre_basededatos
 
-ENGINE = create_engine(f'postgresql://{user}:{password}@{host}:{port}/dane_project')
+ENGINE = create_engine(database_url)
 
 def load_ocupados():
     path = '/home/dsag2/dane_data_pipeline/data/Ocupados.CSV' # Adjust your username here
