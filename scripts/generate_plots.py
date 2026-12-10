@@ -35,7 +35,7 @@ def main():
     reports_dir = os.path.join(root_dir, 'reports') # Define the correct path to the 'reports' folder in the root directory
 
     # Ensure that the reports folder exists
-    os.makedirs('reports', exist_ok=True)
+    os.makedirs(reports_dir, exist_ok=True)
 
     # Load data
     df = load_data()
