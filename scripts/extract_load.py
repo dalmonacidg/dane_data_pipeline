@@ -1,5 +1,6 @@
 import os
 from dotenv import load_dotenv
+from pathlib import Path
 import pandas as pd
 from sqlalchemy import create_engine, URL
 
@@ -19,7 +20,8 @@ database_url = URL.create(
 ENGINE = create_engine(database_url)
 
 def load_ocupados():
-    path = '/home/dsag2/dane_data_pipeline/data/Ocupados.CSV' # Adjust your username here
+    ROOT_DIR = Path(__file__).resolve().parent.parent
+    DATA_PATH = ROOT_DIR / "data" / "Ocupados.CSV"
     print ("reading DANE dataset (this may take a few saconds)...")
 
     # Key columns: Period, Month, Department, Labor Income, Activity Branch, Hours worked
@@ -27,7 +29,7 @@ def load_ocupados():
 
     # We read with Latin-1 encoding because DANE uses accents and ñ's in the Windows style
     df = pd.read_csv(
-        path,
+        DATA_PATH,
         sep = ';',
         encoding='latin-1',
         usecols = columns_to_keep
