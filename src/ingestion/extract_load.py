@@ -20,12 +20,23 @@ database_url = URL.create(
 ENGINE = create_engine(database_url)
 
 def load_ocupados():
-    ROOT_DIR = Path(__file__).resolve().parent.parent
-    DATA_PATH = ROOT_DIR / "data" / "Ocupados.CSV"
+    ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+    DATA_PATH = ROOT_DIR / "data" / "raw" / "Ocupados.CSV"
     print ("reading DANE dataset (this may take a few saconds)...")
 
     # Key columns: Period, Month, Department, Labor Income, Activity Branch, Hours worked
-    columns_to_keep = ['PERIODO', 'MES', 'DPTO', 'INGLABO', 'RAMA2D_R4', 'P6800']
+    columns_to_keep = [
+        'PERIODO',
+        'DIRECTORIO',
+        'SECUENCIA_P',
+        'HOGAR',
+        'ORDEN',
+        'MES',
+        'DPTO',
+        'INGLABO',
+        'RAMA2D_R4',
+        'P6800'
+    ]
 
     # We read with Latin-1 encoding because DANE uses accents and ñ's in the Windows style
     df = pd.read_csv(
@@ -49,3 +60,5 @@ def load_ocupados():
 
 if __name__ == '__main__':
     load_ocupados()
+
+

@@ -24,3 +24,6 @@ desktop.ini
 *.swp
 *.sql.bak
 pgdata/
+
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
